@@ -2,82 +2,125 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<title>Service en panne</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIR Studio Pro �?" Les jeux du Studio AIR</title>
-<meta name="description" content="AIR Studio Pro : tous les jeux crǸǸs par AIR Studio, dont AIR Backrooms.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"AIR Studio Pro"}
-</script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#fff4d6 radial-gradient(#f0d58a 2px,transparent 2px) 0 0/26px 26px;color:#1b1b2f;font-family:"Trebuchet MS",system-ui,sans-serif;padding:20px 16px 48px}
-header,.jeu{max-width:1040px;margin:0 auto}
-header{background:#ff5a5f;border:4px solid #1b1b2f;border-radius:28px;box-shadow:8px 8px 0 #1b1b2f;padding:26px;text-align:center;margin-bottom:36px}
-h1{font-size:clamp(2.2rem,8vw,4.2rem);color:#fff;text-shadow:4px 4px 0 #1b1b2f;transform:rotate(-2deg)}
-.intro{font-weight:bold;font-size:1.1rem;line-height:1.5;background:#fff;border-radius:16px;padding:12px 16px;margin:18px auto 0;max-width:640px}
-.jeu{background:#fff;border:4px solid #1b1b2f;border-radius:28px;box-shadow:8px 8px 0 #1b1b2f;padding:22px;display:grid;grid-template-columns:2fr 1fr;gap:6px 24px;align-content:start}
-.galerie{grid-column:1;grid-row:1/span 4;min-width:0}
-h2,.auteur,#installer,#choix{grid-column:2}
-h2{font-size:2rem}
-.auteur{color:#555;font-weight:bold}
-.grande{width:100%;aspect-ratio:16/9;object-fit:cover;border:4px solid #1b1b2f;border-radius:18px;display:block}
-.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.mini button{border:3px solid #1b1b2f;border-radius:10px;background:none;cursor:pointer;overflow:hidden}
-.mini button[aria-pressed=true]{border-color:#ff5a5f;transform:translateY(-4px)}
-.mini img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.btn{width:100%;border:3px solid #1b1b2f;border-radius:50px;padding:14px;font-family:inherit;font-weight:bold;font-size:1.25rem;color:#fff;cursor:pointer;box-shadow:0 5px 0 #1b1b2f}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1b1b2f}
-#installer{margin-top:18px;align-self:start}
-.vert{background:#138a36}
-.bleu{background:#1f62d6}
-#choix{display:grid;gap:14px;margin-top:14px;text-align:center;font-weight:bold;align-self:start}
-#choix[hidden]{display:none}
-#choix p{margin-bottom:6px}
-h2{grid-row:1}.auteur{grid-row:2}#installer{grid-row:3}#choix{grid-row:4}
-.jeu{grid-template-rows:auto auto auto 1fr}
-@media(max-width:700px){.jeu{display:block}.jeu h2,.auteur{text-align:center}.galerie{margin:14px 0}}
+:root {
+  --fg: #1f1d1a;
+  --muted: #5b564d;
+  --accent: #f2b705;
+  --accent-ink: #1a1816;
+  --amber: #a86b00;
+  --panel: #fff7db;
+  --line: rgba(242,183,5,.55);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--fg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  min-height: 100vh;
+  padding: 2.5rem max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem 3rem;
+}
+.text {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.truck {
+  flex: 0 1 260px;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  min-width: 0;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.dot {
+  width: .55rem; height: .55rem; border-radius: 50%;
+  background: var(--accent-ink);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.notice {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  color: var(--muted);
+  text-wrap: pretty;
+  max-width: 34ch;
+}
+.notice strong { color: var(--amber); font-weight: 700; }
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  font-size: .95rem;
+  color: var(--muted);
+}
+.card span strong { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}
 </style>
 </head>
 <body>
-<header>
-<h1>AIR Studio Pro</h1>
-<p class="intro">🎮 Bienvenue chez AIR Studio Pro ! Tous les jeux crǸǸs par le studio AIR Studio seront affichǸs juste en bas. PrǸpare tes pouces (et ton courage) ! �Y'�</p>
-</header>
-
-<main class="jeu">
-<h2>AIR Backrooms</h2>
-<p class="auteur">Par AIR Studio</p>
-<div class="galerie">
-<img class="grande" id="grande" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJGBQkKCgkKJIdHhwgIiIiIiIiCgkK/9k" alt="AIR Backrooms"></div>
-<div class="mini" id="mini"></div>
-
-<button class="btn vert" id="installer" aria-expanded="false">Installer</button>
-<div id="choix" hidden>
-<div><p>Pour Mobile</p><button class="btn vert">APK</button></div>
-<div><p>Pour PC</p><button class="btn bleu">EXE</button></div>
-</div>
-
-<script>
-const images = ['data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJGBQkKCgkKJIdHhwgIiIiIiIiCgkK/9k'];
-const grande = document.getElementById('grande');
-const mini = document.getElementById('mini');
-for (let i = 1; i <= 5; i++) {
-const b = document.createElement('button');
-b.setAttribute('aria-pressed', i === 1);
-b.innerHTML = `<img src="${images[i-1]}" alt="Voir l'image ${i}">`;
-b.onclick = () => {
-grande.src = images[i-1];
-grande.alt = `AIR Backrooms, image ${i}`;
-for (const x of mini.children) x.setAttribute('aria-pressed', x === b);
-};
-mini.appendChild(b);
-}
-const installer = document.getElementById('installer');
-const choix = document.getElementById('choix');
-installer.onclick = () => {
-choix.hidden = !choix.hidden;
-installer.setAttribute('aria-expanded', !choix.hidden);
-};
-</script>
+<main>
+  <div class="text">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>Panne en cours</span>
+    <h1>Nous sommes en panne&nbsp;!</h1>
+    <p class="notice">Notre service sera disponible d'ici <strong>24 heures</strong>. Merci de votre patience.</p>
+    <div class="card">
+      <span>Retour prévu : <strong>sous 24 h</strong></span>
+      <span>Statut : <strong>intervention en cours</strong></span>
+    </div>
+  </div>
+  <img class="truck" src="truck3.png" alt="Camion benne jaune de chantier">
+</main>
 </body>
 </html>
